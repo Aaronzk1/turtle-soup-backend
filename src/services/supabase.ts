@@ -437,7 +437,7 @@ export const db = {
 
       if (!user) throw new Error('用户不存在')
 
-      const currency = item.currency_type || 'coins'
+      const currency = (item.currency_type || 'coins') as 'coins' | 'diamonds'
       if (user[currency] < item.price) throw new Error('余额不足')
 
       // 扣款

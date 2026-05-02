@@ -24,7 +24,7 @@ export async function code2Session(code: string): Promise<{
   const url = `https://api.weixin.qq.com/sns/jscode2session?appid=${WECHAT_APPID}&secret=${WECHAT_SECRET}&js_code=${code}&grant_type=authorization_code`
   
   const res = await fetch(url)
-  const data = await res.json()
+  const data: any = await res.json()
   
   if (data.errcode) {
     throw new Error(`微信 code2session 失败: ${data.errmsg}`)
@@ -46,7 +46,7 @@ export async function getAccessToken(): Promise<string> {
   const url = `https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=${WECHAT_APPID}&secret=${WECHAT_SECRET}`
   
   const res = await fetch(url)
-  const data = await res.json()
+  const data: any = await res.json()
   
   if (data.errcode) {
     throw new Error(`获取 access_token 失败: ${data.errmsg}`)
